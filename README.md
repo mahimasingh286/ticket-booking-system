@@ -1,46 +1,197 @@
-You can directly put this in your System Design Write-up (under 800 words):
 
-System Design – Ticket Booking System
-1. Seat Hold and TTL Mechanism
 
-To prevent seat conflicts during booking, the system uses a seat hold mechanism. When a customer selects a seat, its status changes from available to held and the user ID is stored in the held_by field. A timestamp is stored in hold_until, typically 10 minutes from the time of selection.
+The Ticket Booking System is designed to handle movie and concert ticket reservations with seat selection, seat holding, automatic seat release, waitlist management, QR code ticket generation, and role-based access control. The system supports three roles: Admin, Organiser, and Customer.
 
-While a seat is held, other users cannot select or book it. Before displaying the seat map, the system checks for expired holds. If the current time exceeds hold_until, the seat is automatically released by updating its status back to available and clearing the hold information. This ensures abandoned checkouts do not block seat availability.
+The backend is implemented using Flask and SQLite, while the frontend uses HTML, CSS, and Jinja templates. The application focuses on preventing double booking, handling sold-out events through waitlists, and automatically reallocating cancelled seats.
 
-2. Concurrency Prevention
+Seat Hold and TTL Mechanism
 
-The system prevents multiple users from booking the same seat simultaneously using database-level seat status validation.
+When a customer selects a seat, the system does not immediately book it. Instead, the seat is placed in a temporary held state.
 
-Before creating a booking, the application checks whether the seat is still in a valid state (held by the current user). If the seat has already been booked or held by another user, the booking request is rejected.
+Each seat record contains:
 
-Booking flow:
+status
+hold_until
+held_by
 
-User selects seat.
-Seat status changes to held.
-System verifies seat ownership during payment.
-Booking record is created.
-Seat status changes to booked.
+The status can be:
 
-This approach ensures that two customers cannot successfully book the same seat at the same time.
+available
+held
+booked
 
-3. Waitlist Auto-Assignment Flow
+When a customer clicks "Hold Seat":
 
-When all seats for an event or category are occupied, customers can join a waitlist. The waitlist stores:
+The seat status changes from available to held.
+The held_by field stores the user ID.
+The hold_until field stores the current timestamp plus the configured hold duration (10 minutes).
 
-User ID
-Event ID
-Seat Category
-Join Time
-Status
+Example:
 
-Waitlist entries follow a First-In-First-Out (FIFO) order.
+hold_until = current_time + 10 minutes
 
-When a customer cancels a booking:
+During this period, other users cannot hold or book the same seat.
 
-The booking is removed.
-The system searches for the earliest waitlisted customer.
-The cancelled seat is temporarily assigned to that customer.
-Seat status changes to held.
-Waitlist status changes from waiting to offered.
+If the user successfully completes the booking before expiry, the seat status changes to booked.
 
-This automatically reallocates cancelled seats instead of leaving them unused.
+If the booking is abandoned, the seat is automatically released by the TTL cleanup mechanism.
+
+Auto Release of Expired Holds
+
+A background cleanup process checks for expired holds.
+
+The system identifies seats where:
+
+status='held'
+AND hold_until < current_time
+
+These seats are automatically updated:
+
+status = available
+hold_until = NULL
+held_by = NULL
+
+This prevents seats from remaining locked indefinitely and ensures maximum seat availability.
+
+Concurrency Prevention
+
+A major challenge in ticket booking systems is preventing multiple users from booking the same seat simultaneously.
+
+The application uses database-level validation before any seat hold or booking operation.
+
+Before holding a seat:
+
+SELECT * FROM seats
+WHERE id=?
+AND status='available'
+
+The seat is only updated if it is still available.
+
+Before booking:
+
+SELECT * FROM seats
+WHERE id=?
+AND status='held'
+
+The booking succeeds only when the seat is currently held by the requesting user.
+
+This approach ensures that two customers cannot successfully hold or book the same seat at the same time.
+
+Waitlist Auto Assignment Flow
+
+When all seats in a category are sold out, customers can join a waitlist.
+
+The waitlist table stores:
+
+user_id
+event_id
+category
+joined_at
+status
+offer_until
+
+Customers are processed on a first-come-first-served basis.
+
+Waitlist statuses include:
+
+waiting
+offered
+completed
+expired
+
+When a booking is cancelled:
+
+The cancelled seat becomes available.
+The system checks the waitlist for the corresponding event and category.
+The earliest waiting customer is selected.
+The seat is temporarily assigned to that customer.
+Waitlist status changes to offered.
+Time-Limited Offer Handling
+
+To prevent waitlisted seats from remaining blocked forever, each offer includes an expiration time.
+
+When a seat is offered:
+
+offer_until = current_time + 15 minutes
+
+The user can view offers in the "My Seat Offers" page.
+
+If the customer claims the seat before expiry:
+
+A booking record is created.
+The seat status changes to booked.
+Waitlist status changes to completed.
+
+If the offer expires:
+
+The seat is released.
+Waitlist status changes to expired.
+The next customer in the queue receives the offer.
+
+This guarantees fair seat allocation and efficient utilization of cancelled seats.
+
+QR Code Ticket Generation
+
+After successful booking:
+
+A unique booking reference is generated.
+
+Example:
+
+BK1412
+A QR code is generated using the Python QRCode library.
+The QR image is stored inside:
+static/qrcodes/
+The booking record stores the QR image path.
+
+The QR code can later be used for ticket verification during event entry.
+
+Database Design
+
+Main tables:
+
+Users
+id
+name
+email
+password
+role
+Venues
+id
+venue_name
+rows_count
+cols_count
+Events
+id
+title
+event_type
+venue_id
+event_date
+event_time
+premium_price
+standard_price
+created_by
+Seats
+id
+event_id
+seat_number
+category
+status
+hold_until
+held_by
+Bookings
+id
+booking_reference
+user_id
+event_id
+seat_id
+booking_time
+qr_path
+Waitlist
+id
+user_id
+event_id
+category
+joined_at
+offer_until
+status
