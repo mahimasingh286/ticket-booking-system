@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Organiser Dashboard</title>
+    <link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}"
+>
+</head>
+<body>
+
+<h1>Welcome {{ session['name'] }}</h1>
+<p>Role: {{ session['role'] }}</p>
+
+<hr>
+
+<h2>📊 Statistics Summary</h2>
+
+<div>
+    <p><b>Total Events:</b> {{ total_events }}</p>
+    <p><b>Total Bookings:</b> {{ total_bookings }}</p>
+    <p><b>Total Waitlist:</b> {{ total_waitlist }}</p>
+    <p><b>Total Revenue:</b> ₹{{ total_revenue }}</p>
+</div>
+
+<hr>
+
+<h2>📅 Event Wise Report</h2>
+
+<table border="1">
+    <tr>
+        <th>Event</th>
+        <th>Bookings</th>
+        <th>Revenue</th>
+    </tr>
+
+    {% for row in data %}
+    <tr>
+        <td>{{ row['title'] }}</td>
+        <td>{{ row['total_bookings'] }}</td>
+        <td>₹{{ row['revenue'] }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>

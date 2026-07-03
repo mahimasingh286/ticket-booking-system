@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}"
+>
+</head>
+<body>
+
+<h1>Register Page</h1>
+
+<form method="POST">
+
+<label>Name</label>
+<input type="text" name="name">
+
+<br><br>
+
+<label>Email</label>
+<input type="email" name="email">
+
+<br><br>
+
+<label>Password</label>
+<input type="password" name="password">
+
+<br><br>
+
+<label>Role</label>
+
+<select name="role">
+    <option value="customer">Customer</option>
+    <option value="organizer">Organizer</option>
+    <option value="admin">Admin</option>
+</select>
+
+<br><br>
+
+<button type="submit">
+Register
+</button>
+
+</form>
+
+</body>
+</html>

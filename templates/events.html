@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Events</title>
+    <link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}"
+>
+</head>
+<body>
+
+<h1>All Events</h1>
+
+<a href="/create_event">Create New Event</a>
+
+<hr>
+
+{% for event in events %}
+
+<form method="GET">
+
+    <input
+        type="text"
+        name="search"
+        placeholder="Search Event"
+        value="{{ request.args.get('search','') }}"
+    >
+
+    <select name="event_type">
+
+        <option value="">
+            All Types
+        </option>
+
+        <option value="Movie">
+            Movie
+        </option>
+
+        <option value="Concert">
+            Concert
+        </option>
+
+        <option value="Sports">
+            Sports
+        </option>
+
+    </select>
+
+    <button type="submit">
+        Search
+    </button>
+
+</form>
+
+<hr>
+
+{% endfor %}
+
+</body>
+</html>

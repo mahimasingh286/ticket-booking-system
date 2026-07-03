@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Bookings</title>
+    <link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}"
+>
+</head>
+<body>
+
+<h1>My Bookings</h1>
+
+{% for booking in bookings %}
+
+<h3>Booking Reference: {{ booking['booking_reference'] }}</h3>
+
+<p>Status: {{ booking['ticket_status'] }}</p>
+
+<img
+    src="/{{ booking['qr_path'] }}"
+    width="150"
+>
+
+<br><br>
+
+<form action="/cancel_booking/{{ booking['id'] }}" method="POST">
+    <button type="submit">
+        Cancel Booking
+    </button>
+</form>
+
+<hr>
+
+{% endfor %}
+
+
+
+</body>
+</html>

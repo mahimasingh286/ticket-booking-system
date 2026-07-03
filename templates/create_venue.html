@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Venue</title>
+    <link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}"
+>
+</head>
+<body>
+
+<h1>Create Venue</h1>
+
+<form method="POST">
+
+    <label>Venue Name</label>
+    <br>
+    <input type="text" name="venue_name" required>
+
+    <br><br>
+
+    <label>Rows</label>
+    <br>
+    <input type="number" name="rows_count" required>
+
+    <br><br>
+
+    <label>Columns</label>
+    <br>
+    <input type="number" name="cols_count" required>
+
+    <br><br>
+
+    <button type="submit">
+        Create Venue
+    </button>
+
+</form>
+
+</body>
+</html>

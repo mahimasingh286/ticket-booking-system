@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Venues</title>
+<link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}"
+>
+</head>
+
+<body>
+
+<h1>All Venues</h1>
+
+<a href="/create_venue">
+Create New Venue
+</a>
+
+<hr>
+
+{% for venue in venues %}
+
+<h3>{{ venue["venue_name"] }}</h3>
+
+Rows:
+{{ venue["rows_count"] }}
+
+<br>
+
+Columns:
+{{ venue["cols_count"] }}
+
+<hr>
+
+{% endfor %}
+
+</body>
+</html>

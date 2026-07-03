@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Seat Map</title>
+
+    <style>
+.seat{
+    width:45px;
+    height:45px;
+    border:none;
+    margin:5px;
+    border-radius:8px;
+    color:white;
+    font-weight:bold;
+}
+
+.available{
+    background:#16a34a;
+}
+
+.held{
+    background:#f59e0b;
+}
+
+.booked{
+    background:#dc2626;
+}
+</style>
+
+</head>
+<body>
+
+<h1>Seat Map</h1>
+
+{% for seat in seats %}
+
+{% if seat['status'] == 'available' %}
+
+<form action="/hold_seat/{{ seat['id'] }}"
+      method="POST"
+      style="display:inline;">
+
+    <button
+        class="seat available"
+        type="submit">
+
+        {{ seat['seat_number'] }}
+
+    </button>
+
+</form>
+
+{% elif seat['status'] == 'held' %}
+
+<form action="/book_seat/{{ seat['id'] }}"
+      method="POST"
+      style="display:inline;">
+
+    <button
+        class="seat held"
+        type="submit">
+
+        {{ seat['seat_number'] }}
+
+    </button>
+
+</form>
+
+{% else %}
+
+<button class="seat booked">
+
+    {{ seat['seat_number'] }}
+
+</button>
+
+{% endif %}
+
+{% endfor %}
+
+
+</body>
+</html>

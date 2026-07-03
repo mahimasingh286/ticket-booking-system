@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}"
+>
+</head>
+<body>
+
+<h1>Admin Dashboard</h1>
+
+<p><b>Total Users:</b> {{ total_users }}</p>
+
+<p><b>Total Events:</b> {{ total_events }}</p>
+
+<p><b>Total Venues:</b> {{ total_venues }}</p>
+
+<p><b>Total Bookings:</b> {{ total_bookings }}</p>
+
+<hr>
+
+<a href="/admin_users">
+    Manage Users
+</a>
+
+<br><br>
+
+<a href="/events">
+    View Events
+</a>
+
+</body>
+</html>

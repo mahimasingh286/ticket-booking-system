@@ -1,0 +1,6 @@
+Flask
+Flask-Mail
+qrcode
+Pillow
+APScheduler
+Werkzeug

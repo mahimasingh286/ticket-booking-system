@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Seat Offers</title>
+    <link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}"
+>
+</head>
+<body>
+
+<h1>My Seat Offers</h1>
+
+{% if offers %}
+
+    {% for offer in offers %}
+
+    <div style="border:1px solid black; padding:15px; margin:10px;">
+
+       <h2>🎉 Seat Available For You</h2>
+
+<p>Event ID: {{ offer['event_id'] }}</p>
+
+<p>Seat Number: {{ offer['seat_number'] }}</p>
+
+<p>Offer Expires At: {{ offer['offer_until'] }}</p>
+
+<form action="/claim_offer/{{ offer['id'] }}" method="POST">
+    <button type="submit">
+        Claim Seat 🎟️
+    </button>
+</form>
+
+<hr>
+
+    </div>
+
+    {% endfor %}
+
+{% else %}
+
+    <h3>No Seat Offers Available</h3>
+
+    <p>
+    <b>Seat Number:</b>
+    {{ offer['seat_number'] }}
+</p>
+
+{% endif %}
+
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Join Waitlist</title>
+    <link
+rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}"
+>
+</head>
+<body>
+
+<h1>Join Waitlist</h1>
+
+<p>All seats are currently unavailable.</p>
+
+<form method="POST">
+
+    <label>Select Category:</label>
+
+    <select name="category">
+
+        <option value="Premium">
+            Premium
+        </option>
+
+        <option value="Standard">
+            Standard
+        </option>
+
+    </select>
+
+    <br><br>
+
+    <button type="submit">
+        Join Waitlist
+    </button>
+
+</form>
+
+<br>
+
+<a href="/events">
+    Back To Events
+</a>
+
+</body>
+</html>
